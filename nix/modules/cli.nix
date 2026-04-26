@@ -14,6 +14,8 @@
     jq
     neovim
     ripgrep
+    sheldon
+    starship
     tmux
     tree
     uv
