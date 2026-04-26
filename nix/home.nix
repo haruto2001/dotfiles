@@ -5,8 +5,8 @@
     ./modules/cli.nix
   ];
 
-  home.username = "haruto";
-  home.homeDirectory = "/Users/haruto";
+  home.username = username;
+  home.homeDirectory = homeDirectory;
 
   home.stateVersion = "25.11"; # Please read the comment before changing.
 

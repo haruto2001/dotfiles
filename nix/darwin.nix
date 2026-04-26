@@ -1,10 +1,15 @@
-{ ... }:
+{ username, homeDirectory, ... }:
 
 {
+  system.primaryUser = username;
+  users.users.${username}.home = homeDirectory;
+
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
   ];
+
+  nix.enable = false;
 
   programs.zsh.enable = true;
 
