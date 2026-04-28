@@ -1,0 +1,19 @@
+# credentials
+.env
+*.key
+*.pem
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+
+# log / tmp
+*.log
+*.temp
+*.tmp
+
+# others
+.nfs*
+
