@@ -20,7 +20,8 @@
   homebrew.casks = [
     "1password"
     "arc"
-    "docker"
+    "cmux"
+    "docker-desktop"
     "google-chrome"
     "google-japanese-ime"
     "karabiner-elements"

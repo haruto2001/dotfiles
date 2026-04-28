@@ -5,6 +5,7 @@
     ./modules/cli.nix
     ./modules/zsh.nix
     ./modules/starship.nix
+    ./modules/fonts.nix
   ];
 
   home.username = username;
