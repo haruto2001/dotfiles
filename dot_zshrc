@@ -1,6 +1,0 @@
-# Plugins
-eval "$(sheldon source)"
-
-# Prompt
-eval "$(starship init zsh)"
-
