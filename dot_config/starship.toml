@@ -1,2 +1,65 @@
-add_newline = false
+format = """
+$os\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$git_metrics\
+$fill\
+$python\
+$container\
+$line_break\
+$character\
+"""
+
+[os]
+format = '[ $symbol ]($style) '
+style = 'fg:#313244 bg:#89b4fa bold'
+disabled = false
+
+[os.symbols]
+Macos = ''
+Ubuntu = ''
+
+[directory]
+truncation_length = 10
+truncate_to_repo = false
+truncation_symbol = '…/'
+format = '[$path]($style)[$read_only]($read_only_style) '
+style = 'bold cyan'
+before_repo_root_style = 'cyan'
+repo_root_style = 'bold cyan'
+disabled = false
+
+[git_branch]
+format = '[$symbol $branch(:$remote_branch)]($style) '
+symbol = ''
+truncation_length = 10
+truncation_symbol = '…'
+
+[git_status]
+format = '[$all_status$ahead_behind]($style)'
+conflicted = '=${count} '
+ahead = '⇡${count} '
+behind = '⇣${count} '
+untracked = '?${count} '
+stashed = '\$${count} '
+modified = '!${count} '
+staged = '+${count} '
+renamed = '»${count} '
+deleted = '✘${count} '
+
+[fill]
+symbol = ' '
+disabled = false
+
+[python]
+format = '[${symbol}${version}]($style) '
+version_format = '${raw}'
+symbol = ' '
+
+[container]
+format = '[$name]($style)'
+style = 'bold red'
+disabled = false
 

@@ -1,7 +1,37 @@
-shell = "zsh"
+shell = 'zsh'
 
-[plugins]
+[templates]
+defer = """
+{{ hooks | get: "pre" | nl }}
+{% for file in files -%}
+zsh-defer source "{{ file }}"
+{% endfor %}
+{{ hooks | get: "post" | nl }}
+"""
+
+[plugins.zsh-defer]
+github = 'romkatv/zsh-defer'
+
+[plugins.compinit]
+inline = 'autoload -Uz compinit && compinit -C'
 
 [plugins.zsh-autosuggestions]
-github = "zsh-users/zsh-autosuggestions"
+github = 'zsh-users/zsh-autosuggestions'
+apply = ['defer']
 
+[plugins.zsh-completions]
+github = 'zsh-users/zsh-completions'
+apply = ['defer']
+
+[plugins.zsh-abbr]
+github = 'olets/zsh-abbr'
+hooks.post = 'source ~/.config/zsh/alias.sh'
+apply = ['defer']
+
+[plugins.alias]
+local = '~/.config/zsh'
+use = ['alias.sh']
+
+# 最後に配置（重要）
+[plugins.zsh-syntax-highlighting]
+github = 'zsh-users/zsh-syntax-highlighting'
