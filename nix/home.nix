@@ -3,6 +3,8 @@
 {
   imports = [
     ./modules/cli.nix
+    ./modules/zsh.nix
+    ./modules/starship.nix
   ];
 
   home.username = username;
