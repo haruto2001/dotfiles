@@ -7,10 +7,14 @@ cat <<'MSG'
 ==========================================================
   chezmoi bootstrap complete.
 
-  Next step: apply nix-darwin configuration.
-
+  Next step:
+{{ if eq .chezmoi.os "darwin" -}}
     sudo nix run nix-darwin/master#darwin-rebuild -- \
       switch --flake ~/.local/share/chezmoi#lab
+{{- else -}}
+    nix run home-manager/master -- \
+      switch --flake ~/.local/share/chezmoi#server
+{{- end }}
 
 ==========================================================
 MSG

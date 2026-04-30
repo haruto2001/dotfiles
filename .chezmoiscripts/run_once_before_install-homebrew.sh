@@ -2,6 +2,11 @@
 
 set -euo pipefail
 
+if [[ "$(uname -s)" != "Darwin" ]]; then
+  echo "Skipping Homebrew install (not macOS)"
+  exit 0
+fi
+
 if command -v brew >/dev/null 2>&1; then
   echo "Homebrew already installed"
   exit 0

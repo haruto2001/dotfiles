@@ -1,3 +1,12 @@
 /flake.nix
 /flake.lock
 /nix
+/README.md
+/.gitignore
+
+{{- if ne .chezmoi.os "darwin" }}
+dot_config/ghostty
+dot_config/sheldon
+dot_config/zsh
+dot_zprofile
+{{- end }}
