@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   home.packages = with pkgs; [
@@ -8,21 +8,24 @@
     ghq
     jq
     ripgrep
-    sheldon
     tree
     uv
     vim
     wget
+  ] ++ lib.optionals pkgs.stdenv.isDarwin [
+    sheldon
   ];
 
   programs.zoxide = {
     enable = true;
-    enableZshIntegration = true;
+    enableZshIntegration = pkgs.stdenv.isDarwin;
+    enableBashIntegration = pkgs.stdenv.isLinux;
   };
 
   programs.fzf = {
     enable = true;
-    enableZshIntegration = true;
+    enableZshIntegration = pkgs.stdenv.isDarwin;
+    enableBashIntegration = pkgs.stdenv.isLinux;
   };
 
   programs.gh.enable = true;

@@ -4,6 +4,7 @@
   imports = [
     ./modules/cli.nix
     ./modules/zsh.nix
+    ./modules/bash.nix
     ./modules/starship.nix
     ./modules/fonts.nix
     ./modules/git.nix
