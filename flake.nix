@@ -18,16 +18,10 @@
   outputs =
     inputs@{ nixpkgs, home-manager, nix-darwin, ... }:
     let
-      {{- $arch := .chezmoi.arch -}}
-      {{- if eq $arch "arm64" -}}
-        {{- $arch = "aarch64" -}}
-      {{- else if eq $arch "amd64" -}}
-        {{- $arch = "x86_64" -}}
-      {{- end }}
 
-      system = "{{ $arch }}-{{ .chezmoi.os }}";
-      username = "{{ .chezmoi.username }}";
-      homeDirectory = "{{ .chezmoi.homeDir }}";
+      system = "aarch64-darwin";
+      username = "haruto";
+      homeDirectory = "/Users/haruto";
 
       pkgs = import nixpkgs {
         inherit system;
