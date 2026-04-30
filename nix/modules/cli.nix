@@ -2,25 +2,35 @@
 
 {
   home.packages = with pkgs; [
-    bat
     curl
     eza
     fd
-    fzf
-    gh
     ghq
     git
-    htop
     jq
     neovim
     ripgrep
     sheldon
-    starship
     tmux
     tree
     uv
     vim
     wget
-    zoxide
   ];
+
+  programs.zoxide = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  programs.gh.enable = true;
+
+  programs.bat.enable = true;
+
+  programs.htop.enable = true;
 }
