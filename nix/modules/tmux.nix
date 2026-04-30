@@ -25,6 +25,9 @@
     ];
 
     extraConfig = ''
+      # Use OSC52 for clipboard (works through SSH, no xclip/pbcopy required)
+      set -g set-clipboard on
+
       # Pane navigation (vim-like)
       bind h select-pane -L
       bind j select-pane -D
