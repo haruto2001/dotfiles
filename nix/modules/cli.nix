@@ -6,7 +6,6 @@
     eza
     fd
     ghq
-    git
     jq
     neovim
     ripgrep
