@@ -1,6 +1,10 @@
 { ... }:
 
 {
+  # sudo実行時にTouch ID認証を使えるようにする
+  security.pam.services.sudo_local.touchIdAuth = true;
+  security.pam.services.sudo_local.reattach = true;
+
   system.defaults = {
     NSGlobalDomain = {
       # 拡張子を常に表示
@@ -51,8 +55,18 @@
       # スクショ保存先
       location = "~/Pictures/screencaptures";
 
+      # 出力ファイルの形式
+      type = "png";
+
       # 影なし
       disable-shadow = true;
+    };
+
+    # 入力ソース切り替え時のカーソル横ポップアップを無効化
+    CustomUserPreferences = {
+      "kCFPreferencesAnyApplication" = {
+        TSMLanguageIndicatorEnabled = 0;
+      };
     };
   };
 }

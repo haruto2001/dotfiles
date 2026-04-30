@@ -1,6 +1,10 @@
 { username, homeDirectory, ... }:
 
 {
+  imports = [
+    ./modules/macos.nix
+  ];
+
   system.primaryUser = username;
   users.users.${username}.home = homeDirectory;
 
