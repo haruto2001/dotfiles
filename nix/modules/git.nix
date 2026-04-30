@@ -29,7 +29,7 @@
       { path = "~/.gitconfig.local"; }
     ];
 
-    extraConfig = {
+    settings = {
       init.defaultBranch = "main";
       push.default = "current";
       fetch.prune = true;
