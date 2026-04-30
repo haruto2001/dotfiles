@@ -7,7 +7,6 @@
     fd
     ghq
     jq
-    neovim
     ripgrep
     sheldon
     tree

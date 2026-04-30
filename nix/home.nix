@@ -8,6 +8,7 @@
     ./modules/fonts.nix
     ./modules/git.nix
     ./modules/tmux.nix
+    ./modules/nvim.nix
   ];
 
   home.username = username;
