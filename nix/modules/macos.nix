@@ -37,7 +37,7 @@
       autohide = true;
 
       # Dockの表示スピードを3秒にする
-      autohide-delay = 3;
+      autohide-delay = 3.0;
 
       # Dockを左側に表示
       orientation = "left";
