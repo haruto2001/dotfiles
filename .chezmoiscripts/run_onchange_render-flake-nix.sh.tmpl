@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Re-render flake.nix from flake.nix.tmpl whenever the template changes.
+# Source hash: {{ include "flake.nix.tmpl" | sha256sum }}
+
+set -euo pipefail
+
+SOURCE_DIR="{{ .chezmoi.sourceDir }}"
+"${CHEZMOI_EXECUTABLE:-chezmoi}" execute-template < "$SOURCE_DIR/flake.nix.tmpl" > "$SOURCE_DIR/flake.nix"
+echo "Rendered $SOURCE_DIR/flake.nix"
