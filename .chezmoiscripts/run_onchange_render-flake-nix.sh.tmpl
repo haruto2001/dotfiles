@@ -6,4 +6,9 @@ set -euo pipefail
 
 SOURCE_DIR="{{ .chezmoi.sourceDir }}"
 "${CHEZMOI_EXECUTABLE:-chezmoi}" execute-template < "$SOURCE_DIR/flake.nix.tmpl" > "$SOURCE_DIR/flake.nix"
+
+# Mark flake.nix as intent-to-add so nix flake can see it
+# (it is gitignored as a generated artifact, but flakes only see git-tracked files).
+git -C "$SOURCE_DIR" add --intent-to-add --force flake.nix 2>/dev/null || true
+
 echo "Rendered $SOURCE_DIR/flake.nix"
