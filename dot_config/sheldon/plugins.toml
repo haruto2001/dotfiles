@@ -25,12 +25,8 @@ apply = ['defer']
 
 [plugins.zsh-abbr]
 github = 'olets/zsh-abbr'
-hooks.post = 'source ~/.config/zsh/alias.sh'
+hooks.post = 'zsh-defer source ~/.config/zsh/alias.sh'
 apply = ['defer']
-
-[plugins.alias]
-local = '~/.config/zsh'
-use = ['alias.sh']
 
 # 最後に配置（重要）
 [plugins.zsh-syntax-highlighting]

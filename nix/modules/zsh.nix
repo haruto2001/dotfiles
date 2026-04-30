@@ -3,7 +3,7 @@
 {
   programs.zsh = {
     enable = true;
-    enableCompletion = true;
+    enableCompletion = false;
 
     history = {
       path = "${config.xdg.dataHome}/zsh/history";
