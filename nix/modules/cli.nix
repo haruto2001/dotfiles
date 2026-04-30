@@ -10,7 +10,6 @@
     neovim
     ripgrep
     sheldon
-    tmux
     tree
     uv
     vim

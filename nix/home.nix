@@ -7,6 +7,7 @@
     ./modules/starship.nix
     ./modules/fonts.nix
     ./modules/git.nix
+    ./modules/tmux.nix
   ];
 
   home.username = username;
