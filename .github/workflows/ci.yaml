@@ -76,7 +76,8 @@ jobs:
           EOF
 
       - name: Run chezmoi apply
-        run: "$HOME/.local/bin/chezmoi" apply
+        run: |
+          "$HOME/.local/bin/chezmoi" apply
 
       - name: Verify chezmoi-managed files
         run: |
@@ -131,7 +132,8 @@ jobs:
           EOF
 
       - name: Run chezmoi apply
-        run: "$HOME/.local/bin/chezmoi" apply
+        run: |
+          "$HOME/.local/bin/chezmoi" apply
 
       - name: Verify rendered flake.nix
         run: test -f "$HOME/.local/share/chezmoi/flake.nix"
