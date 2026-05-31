@@ -93,6 +93,9 @@ jobs:
         run: |
           sudo nix run nix-darwin/master#darwin-rebuild -- \
             switch --flake "$HOME/.local/share/chezmoi#lab"
+          # Make nix-darwin / home-manager paths visible to subsequent steps
+          echo "/etc/profiles/per-user/$USER/bin" >> "$GITHUB_PATH"
+          echo "/run/current-system/sw/bin" >> "$GITHUB_PATH"
 
       - name: Verify nix-managed files
         run: |
